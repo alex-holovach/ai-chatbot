@@ -33,6 +33,7 @@ import {
   vote,
 } from "./schema";
 import { generateHashedPassword } from "./utils";
+import { instrumentDrizzleClient } from "@kubiks/otel-drizzle";
 
 // Optionally, if not using email/pass login, you can
 // use the Drizzle adapter for Auth.js / NextAuth
@@ -41,6 +42,7 @@ import { generateHashedPassword } from "./utils";
 // biome-ignore lint: Forbidden non-null assertion.
 const client = postgres(process.env.POSTGRES_URL!);
 const db = drizzle(client);
+instrumentDrizzleClient(db);
 
 export async function getUser(email: string): Promise<User[]> {
   try {
